@@ -1,19 +1,30 @@
-# Local corpora, inference caches, experiment archives and credentials
+# Local data and generated experiment artifacts
 /work/
 /data/
 /cache/
+outputs/
 *.zip
+
+# Credentials and certificates
 .env
 .env.*
 !.env.example
 *.pem
 *.key
-.ipynb_checkpoints/
+
+# Python environment and caches
+.venv/
 __pycache__/
 *.py[cod]
-.venv/
 .pytest_cache/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Python packaging
 *.egg-info/
 build/
 dist/
+
+# Operating system files
 .DS_Store

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1000" viewBox="0 0 1040 1000" role="img" aria-labelledby="title desc">
+  <title id="title">CLPF pipeline</title>
+  <desc id="desc">Contrastive retrieval selects two positive and two negative examples for the structured prompt. GigaChat-3-Ultra responses are parsed as structured JSON. Only blacklist responses are routed to Qwen3.5-9B with a binary prompt, whose answer is parsed separately. Both paths return a binary wordplay prediction.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#253344"/></marker>
+  </defs>
+  <rect width="1040" height="1000" fill="#fff"/>
+  <g fill="none" stroke="#253344" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M330 100 V140"/>
+    <path d="M330 228 V268"/>
+    <path d="M330 344 V384"/>
+    <path d="M330 460 V500"/>
+    <path d="M330 636 V696"/>
+    <path d="M480 568 H695"/>
+    <path d="M845 606 V696"/>
+    <path d="M330 772 V862"/>
+    <path d="M845 772 V903 H603"/>
+  </g>
+  <g stroke="#253344" stroke-width="2.5">
+    <rect x="60" y="24" width="540" height="76" rx="15" fill="#fff"/>
+    <rect x="60" y="140" width="540" height="88" rx="15" fill="#e5f1fb"/>
+    <rect x="60" y="268" width="540" height="76" rx="15" fill="#e5f1fb"/>
+    <rect x="60" y="384" width="540" height="76" rx="15" fill="#d3e8f9"/>
+    <path d="M330 500 L480 568 L330 636 L180 568 Z" fill="#e5f1fb" stroke="#2069a5"/>
+    <rect x="695" y="530" width="300" height="76" rx="15" fill="#d3e8f9"/>
+    <rect x="60" y="696" width="540" height="76" rx="15" fill="#fff"/>
+    <rect x="695" y="696" width="300" height="76" rx="15" fill="#fff"/>
+    <rect x="60" y="862" width="540" height="82" rx="15" fill="#1766a3" stroke="#1766a3"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" text-anchor="middle" fill="#142334">
+    <text x="330" y="71">Headline + Lead</text>
+    <text x="330" y="176">Contrastive retrieval</text>
+    <text x="330" y="205" font-size="22" font-weight="400">2 positive + 2 negative examples</text>
+    <text x="330" y="315">CLPF prompt</text>
+    <text x="330" y="431">GigaChat-3-Ultra</text>
+    <text x="330" y="577">Blocked?</text>
+    <text x="845" y="565" font-size="25">Qwen3.5-9B</text>
+    <text x="845" y="589" font-size="20" font-weight="400">Fallback</text>
+    <text x="330" y="743">Parse JSON</text>
+    <text x="845" y="743" font-size="25">Parse yes / no</text>
+    <text x="330" y="912" fill="#fff">Wordplay / No wordplay</text>
+    <text x="590" y="553" font-size="21">Yes</text>
+    <text x="303" y="670" font-size="21">No</text>
+  </g>
+</svg>

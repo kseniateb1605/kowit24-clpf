@@ -1,14 +1,135 @@
-# KoWit-24 — CLPF
+# CLPF — Wordplay Detection in Russian News Headlines
 
-Research implementation of wordplay detection in Russian news headlines using the KoWit-24 dataset.
+**Contrastive Linguistic Prompting with Fallback (CLPF)** is a research method for detecting wordplay in Russian news headlines using large language models, contrastive in-context demonstrations, and linguistic knowledge.
 
-The repository includes reproducible data preparation, classical machine learning baselines, and research notebooks covering the experimental development and evaluation of the proposed CLPF method.
+On the [KoWit-24](https://aclanthology.org/2025.ranlp-1.15/) benchmark, CLPF achieves **F1 = 0.753329**, the highest observed F1 among 17 evaluated configurations, compared with **0.750945** for the GPT-4o Extended author baseline.
 
-## Dataset and preparation
+![Python 3.11–3.13](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white)
+![F1 0.753329](https://img.shields.io/badge/Test%20F1-0.753329-207C68)
+![49 tests](https://img.shields.io/badge/Automated%20tests-49-207C68)
+![76 artifacts](https://img.shields.io/badge/Verified%20artifacts-76-207C68)
 
-The code follows notebook 01 and uses the pinned Hugging Face and GitHub revisions in `configs/data.json`. It removes exact Test duplicates, excludes overlapping Development headlines, preserves original text and identifiers, and separates test inputs from gold labels. Expected sizes: 200 original Development, 199 modeling Development, 2500 Test.
+[Results](#results) · [Method](#proposed-method) · [Experimental protocol](#experimental-protocol) · [Quick start](#quick-start) · [Research notebooks](#research-notebooks) · [Repository structure](#repository-structure)
 
-### Installation
+## Results
+
+The primary evaluation metric is binary F1 for the wordplay class. All methods are evaluated on the same 2,500 Test records.
+
+| Method | Accuracy | Precision | Recall | F1 | Macro F1 |
+|---|---:|---:|---:|---:|---:|
+| **CLPF (ours)** | **0.7184** | 0.6665 | 0.8662 | **0.753329** | **0.7126** |
+| GPT-4o Extended (authors) | 0.7100 | 0.6545 | 0.8807 | 0.750945 | 0.7019 |
+| Ultra Extended + Fallback | 0.6944 | 0.6323 | **0.9186** | 0.749014 | 0.6792 |
+| Direct Contrastive | 0.7168 | **0.6696** | 0.8477 | 0.748222 | 0.7123 |
+| Ultra Extended | 0.6904 | 0.6352 | 0.8840 | 0.739218 | 0.6792 |
+| GPT-4o Simple (authors) | 0.6572 | 0.6178 | 0.8114 | 0.701498 | 0.6495 |
+
+Bold metric values indicate the highest value in each column among the six LLM configurations shown.
+
+Compared with GPT-4o Extended, CLPF improves observed F1 by **0.238 percentage points**, accuracy by **0.84 percentage points**, and macro F1 by **1.07 percentage points**. It produces 39 fewer false positives and 21 more correct classifications overall, with a corresponding precision–recall trade-off.
+
+| Confusion matrix count | GPT-4o Extended | CLPF |
+|---|---:|---:|
+| True negatives | 682 | 721 |
+| False positives | 577 | 538 |
+| False negatives | 148 | 166 |
+| True positives | 1,093 | 1,075 |
+
+### Statistical comparison
+
+The paired stratified bootstrap uses 10,000 resamples, seed 42 and 95% percentile confidence intervals. The exact two-sided McNemar test assesses differences in classification correctness (accuracy), rather than F1.
+
+| Comparison | Δ F1 (pp) | 95% CI (pp) | McNemar p |
+|---|---:|---:|---:|
+| CLPF vs. GPT-4o Extended | +0.238 | [−1.245, +1.744] | 0.381843 |
+| CLPF vs. Ultra Extended + Fallback | +0.431 | [−0.800, +1.641] | 0.002239 |
+| Direct Contrastive vs. Ultra Extended | +0.900 | [−0.407, +2.184] | 0.000943 |
+| Fallback contribution to CLPF | +0.511 | [+0.045, +0.989] | 0.643969 |
+| Fallback contribution to Ultra Extended | +0.980 | [+0.382, +1.609] | 0.301872 |
+
+CLPF reaches the performance level of the strong GPT-4o Extended reference, with a positive observed F1 difference. Statistical superiority over that reference is not established. The component comparisons provide additional exploratory evidence for the contribution of fallback routing; their intervals are not adjusted for multiple comparisons.
+
+Full results: [all 17 configurations](results/final_evaluation/final_test_metrics.csv) · [paired comparisons](results/final_evaluation/test_paired_comparison.csv) · [individual F1 intervals](results/final_evaluation/individual_f1_intervals.csv).
+
+## Proposed method
+
+Wordplay often relies on the interaction between a headline's surface form, its context and recognizable linguistic patterns. CLPF combines these sources of information in a single inference pipeline, without fine-tuning model weights.
+
+<p align="center">
+  <img src="docs/clpf_pipeline.svg" alt="CLPF pipeline: contrastive retrieval, linguistic prompting, GigaChat inference, conditional Qwen fallback and binary classification" width="620">
+</p>
+
+The method integrates four components:
+
+1. **Contrastive demonstration retrieval.** Character-level TF-IDF (`char_wb`, 3–5 grams) and cosine similarity select two positive and two negative demonstrations. Examples are interleaved by class; matching headlines and article URLs are excluded.
+2. **Linguistic prompting.** The headline, news lead and retrieved demonstrations are combined with instructions covering eight wordplay mechanisms: polysemy, homonymy, phonetic similarity, collocation, idiom, reference, nonce word and oxymoron.
+3. **Structured response processing.** GigaChat-3-Ultra returns a linguistic verdict, anchor, mechanism and explanation. The parser normalizes and validates the response, including the anchor against the headline, before producing a binary decision.
+4. **Conditional fallback.** When the primary model returns `finish_reason == "blacklist"`, Qwen3.5-9B performs binary classification using the Original Simple prompt. Its response is parsed separately. Both branches produce the same binary output: wordplay or no wordplay.
+
+The research contribution is the integration and experimental assessment of these components for wordplay detection. The quantitative target is binary detection; the linguistic fields support structured decisions and qualitative interpretation.
+
+Implementation: [pipeline](src/kowit_clpf/clpf.py) · [retrieval](src/kowit_clpf/retrieval.py) · [prompting](src/kowit_clpf/prompting.py) · [parsing](src/kowit_clpf/parsing.py) · [model settings](configs/inference.json).
+
+## Experimental protocol
+
+The study uses KoWit-24 by Baranov et al. (RANLP 2025), a Russian news headline dataset with contextual information and fine-grained wordplay annotations.
+
+| Split | Records | No wordplay | Wordplay |
+|---|---:|---:|---:|
+| Development (full) | 200 | 101 | 99 |
+| Development (modeling) | 199 | 100 | 99 |
+| Test | 2,500 | 1,259 | 1,241 |
+
+Data preparation pins source revisions, removes two exact Test duplicates and excludes one overlapping Development headline. Original identifiers and text are preserved. Test inputs and gold labels are stored separately.
+
+Development experiments use five-fold stratified cross-validation with seed 42. Feature fitting and demonstration retrieval use the corresponding training folds. The selected CLPF configuration is recorded in [selected_method.json](results/proposed_method/selected_method.json); Test retrieval uses the complete modeling Development set.
+
+The experimental design covers:
+
+- **Classical baselines:** seven headline-based and four headline-plus-lead configurations, including constant classifiers, logistic regression, linguistic statistics and word/character TF-IDF.
+- **LLM benchmark:** five models evaluated with two prompt strategies on Development: T-lite-it-2.1, Qwen3-8B, Qwen3.5-9B, GigaChat-2-Max and GigaChat-3-Ultra.
+- **Method development and ablation:** linguistic instructions, contrastive demonstrations, response normalization, verification strategies and conditional fallback.
+- **Final evaluation:** eleven classical and six LLM configurations, including the two reconstructed author baselines.
+
+The evaluation assigns unresolved binary decisions to class 0 under the recorded protocol and includes every Test object. Coverage measures the availability of a valid binary response, separately from classification accuracy.
+
+Sources and preprocessing: [data configuration](configs/data.json) · [Development folds](results/classical_baselines/development_folds.csv) · [statistical protocol](results/final_evaluation/statistical_evaluation_config.json).
+
+### Component analysis
+
+On Development, CLPF attains F1 = **0.756522**, compared with 0.706827 for Original Simple with GigaChat-3-Ultra (+4.97 pp). The ablation study isolates the effects of the selected components through paired comparisons.
+
+| Development configuration | F1 |
+|---|---:|
+| Original Simple | 0.706827 |
+| Direct Linguistic | 0.733624 |
+| Linguistic + Fallback | 0.746781 |
+| Direct Contrastive | 0.743363 |
+| CLPF | **0.756522** |
+
+<p align="center">
+  <img src="figures/ablation_f1.png" alt="Development ablation study F1 scores" width="760">
+</p>
+
+Response normalization improves CLPF's Development F1 from 0.723982 to 0.756522 on the same generated responses. The corresponding bootstrap interval for the gain is [+0.455, +6.583] percentage points. On Test, conditional fallback increases F1 from 0.748222 to 0.753329, routing only 57 of 2,500 inputs (2.28%) to Qwen3.5-9B. CLPF's binary response coverage is 98.72%.
+
+Details: [ablation summary](results/ablation/ablation_summary.csv) · [component contributions](results/ablation/component_impact.csv) · [normalization analysis](results/ablation/normalization_impact.csv).
+
+### Error analysis
+
+The analysis combines paired error transitions, mechanism-specific detection recall, fallback routing, retrieval similarity and qualitative case studies. Compared with GPT-4o Extended, CLPF corrects 272 misclassified records and changes 251 correct decisions into errors, giving a net gain of 21 correct predictions. The mechanism analysis evaluates binary detection within annotated linguistic categories.
+
+<p align="center">
+  <img src="figures/mechanism_recall.png" alt="Wordplay detection recall by linguistic mechanism" width="760">
+</p>
+
+Details: [paired errors](results/error_analysis/paired_error_changes.csv) · [mechanism recall](results/error_analysis/mechanism_recall.csv) · [fallback analysis](results/error_analysis/fallback_analysis.csv) · [retrieval analysis](results/error_analysis/retrieval_analysis.csv).
+
+## Quick start
+
+Run the following commands from the root of a local repository checkout. Python 3.11–3.13 is supported by the package configuration. The shell examples use macOS/Linux syntax.
+
+### 1. Install
 
 ```bash
 python -m venv .venv
@@ -16,323 +137,122 @@ source .venv/bin/activate
 python -m pip install -e '.[dev]'
 ```
 
-### Prepare data from the original sources (network required)
+### 2. Verify the repository
+
+```bash
+python -m pip check
+python scripts/verify_artifacts.py
+python -m pytest -q
+```
+
+The integrity manifest covers 76 experimental files (50 CSV, 11 JSON, one JSONL and 14 PNG). The automated tests cover the core implementation and artifact verification. GitHub Actions is configured to execute these checks on Ubuntu for Python 3.11, 3.12 and 3.13.
+
+### 3. Reproduce the final evaluation
+
+The compact evaluation workflow downloads the pinned upstream data and author predictions, aligns them with the included predictions, and recalculates classification metrics and statistical comparisons for all 17 configurations. No GPU, LLM API credentials or private experiment archives are required.
 
 ```bash
 python scripts/prepare_data.py --download
+python scripts/evaluate.py --compact
 ```
 
-### Alternatively, import the private experiment archive
+Network access is required for data preparation. Both commands use `work/` by default. The evaluation writes the following files to `work/results/standalone_evaluation_compact/`:
+
+- `test_metrics.csv`
+- `main_comparison.csv`
+- `statistical_comparison.csv`
+- `individual_f1_intervals.csv`
+- `manifest.json`
+
+The implementation checks the recalculated classification and statistical columns against the repository tables with absolute tolerance `1e-12`. Coverage and response-status statistics are provided in the original result tables; compact evaluation uses binary predictions and does not recompute those fields.
+
+To use a different local working directory, pass the same path to both commands:
 
 ```bash
-python scripts/prepare_data.py --archive /path/to/01_data_preparation_outputs.zip
+python scripts/prepare_data.py --download --output-dir work/reproduction
+python scripts/evaluate.py --compact --work-dir work/reproduction
 ```
 
-Both modes target `work/` by default. Use `--output-dir` to choose another local directory. The archive mode checks the prepared file hashes and the author baseline metrics. The download mode checks raw hashes, pinned source alignment, and the prepared file hashes. It has not yet been executed end-to-end in the repository development environment.
+### 4. Explore individual pipeline stages
 
-### Tests
-
-```bash
-python -m pytest
-```
-
-## Classical baselines
-
-The standalone implementation follows the experimental protocols of notebooks 03 and 07. It includes seven headline-based baselines and four context-enhanced variants using headline and lead.
-
-The models use constant predictions, linguistic statistics, word-level TF-IDF, character-level TF-IDF, and logistic regression.
-
-### Development evaluation
+After data preparation:
 
 ```bash
 python scripts/run_baselines.py --split development
-```
-
-Development evaluation uses five-fold stratified cross-validation with seed 42. Feature extraction and model fitting are performed independently within each fold.
-
-### Test inference
-
-```bash
 python scripts/run_baselines.py --split test
-```
-
-The models are trained on the complete modeling Development set. Test predictions are generated without loading gold labels.
-
-### Reproducibility checks
-
-```bash
-python scripts/run_baselines.py --split development --reference-archive /path/to/03_classical_baselines_outputs.zip
-python scripts/run_baselines.py --split test --reference-archive /path/to/07_final_evaluation_outputs.zip
-```
-
-The standalone implementation reproduces all 2,189 Development predictions and 27,500 Test predictions from the original experimental artifacts. Results are saved to `work/results/standalone_baselines/`.
-
-## Contrastive demonstration retrieval
-
-CLPF retrieves four labeled demonstrations for each input headline using character-level TF-IDF with `char_wb` n-grams of length 3–5 and cosine similarity.
-
-The retrieval procedure selects two positive and two negative examples, alternating between classes. Duplicate headlines and matching article URLs are excluded.
-
-During Development evaluation, demonstrations are retrieved exclusively from the corresponding training folds. For Test inference, the complete modeling Development set is used as the retrieval pool.
-
-### Development retrieval
-
-```bash
 python scripts/run_retrieval.py --split development
-```
-
-### Test retrieval
-
-```bash
 python scripts/run_retrieval.py --split test
-```
-
-### Reproducibility checks
-
-```bash
-python scripts/run_retrieval.py --split development --reference-archive /path/to/05_proposed_method_outputs.zip
-python scripts/run_retrieval.py --split test --reference-archive /path/to/07_final_evaluation_outputs.zip
-```
-
-The standalone implementation reproduces all 796 Development demonstrations and 10,000 Test demonstrations from the original experiments.
-
-Retrieval results are stored locally in `work/results/standalone_retrieval/`.
-
-## Prompt construction
-
-The proposed CLPF method combines linguistic instructions with four contrastively retrieved demonstrations.
-
-Prompt templates are stored separately from the implementation in the `prompts/` directory:
-
-- `contrastive_linguistic_v1.json`: the selected linguistic contrastive prompt.
-- `original_simple.json`: the binary classification prompt used by the local fallback model.
-
-The prompt construction module preserves the original message structure, demonstration order, linguistic instructions, and response format.
-
-### Development prompt construction
-
-```bash
 python scripts/run_prompting.py --split development
-```
-
-### Test prompt construction
-
-```bash
 python scripts/run_prompting.py --split test
 ```
 
-### Reproducibility checks
+These stages operate on the prepared data and write their outputs under `work/results/`. Test inference uses the input records without loading gold labels for classification.
 
-```bash
-python scripts/run_prompting.py --split development --reference-archive /path/to/05_proposed_method_outputs.zip
-python scripts/run_prompting.py --split test --reference-archive /path/to/07_final_evaluation_outputs.zip
-```
+### Archived and live inference
 
-The standalone implementation reproduces all 199 Development prompts, 2,500 Test prompts, and 97 fallback prompts from the original experiments.
-
-Prompt manifests are stored locally in `work/results/standalone_prompting/`. The verification procedure does not require API access or GPU resources.
-
-## Response parsing and validation
-
-The response parsing module converts language model outputs into binary predictions while preserving the original experimental decision rules.
-
-The implementation includes:
-
-- JSON parsing and schema validation.
-- Verdict and wordplay mechanism validation.
-- Anchor normalization and verification against the input headline.
-- Binary response parsing for the baseline and fallback models.
-- Blacklist-based fallback routing.
-
-In the selected CLPF configuration, the local fallback model is invoked only when the primary model returns `finish_reason == "blacklist"`.
-
-### Reproducibility checks
-
-```bash
-python scripts/run_parsing.py --split development --reference-archive /path/to/05_proposed_method_outputs.zip
-python scripts/run_parsing.py --split test --reference-archive /path/to/07_final_evaluation_outputs.zip
-```
-
-The standalone implementation reproduces the parsing and validation results for all 5,296 archived model responses.
-
-Parser summaries are stored locally in `work/results/standalone_parsing/`. The verification procedure uses previously generated responses and does not require API access or GPU resources.
-
-## Model inference
-
-The inference module separates archived response verification from live model generation.
-
-The selected CLPF configuration uses:
-
-- GigaChat-3-Ultra as the primary language model.
-- Qwen3.5-9B as the local fallback model.
-- Blacklist-based fallback routing.
-
-Model identifiers, revisions, decoding parameters, and quantization settings are stored in `configs/inference.json`.
-
-### Archived inference verification
-
-```bash
-python scripts/run_inference.py --reference-archive /path/to/07_final_evaluation_outputs.zip
-```
-
-The verification procedure checks 2,500 primary responses, 2,500 Extended baseline responses, 97 fallback responses, and the integrity of 5,025 archived cache files.
-
-No API credentials, GPU resources, or new model generations are required.
-
-Verification results are stored locally in `work/results/standalone_inference/`.
-
-### Live inference requirements
-
-Optional dependencies for live inference are provided separately:
-
-- `requirements-gigachat.txt`: GigaChat API dependencies.
-- `requirements-qwen.txt`: local Qwen inference dependencies.
-
-The original Qwen configuration requires a CUDA-compatible GPU and 4-bit quantization.
-
-The `.env.example` file documents the environment variables required for GigaChat authentication. Actual credentials must never be committed to the repository.
-
-Archived inference verification has been completed. The standalone live inference backend has not yet been validated through a new end-to-end generation run.
-
-## CLPF pipeline
-
-The standalone CLPF implementation integrates all components of the proposed method into a unified classification pipeline:
-
-1. Character-level TF-IDF representation and contrastive demonstration retrieval.
-2. Construction of the linguistic few-shot prompt.
-3. Primary inference using GigaChat-3-Ultra.
-4. Structured response parsing and validation.
-5. Blacklist-based fallback using Qwen3.5-9B.
-6. Final binary wordplay prediction.
-
-The fallback model is invoked only when the primary response has `finish_reason == "blacklist"`.
-
-### Archived experiment reproduction
+The pipeline supports archived response replay and live generation as separate execution modes. With access to the original experiment archive, the complete CLPF inference pipeline can be verified against its saved predictions:
 
 ```bash
 python scripts/run_clpf.py --reference-archive /path/to/07_final_evaluation_outputs.zip
 ```
 
-The standalone pipeline reproduces all 2,500 final CLPF predictions from notebook 07, including fallback routing and prediction sources.
+Archive replay verifies the 2,500 CLPF predictions, fallback routing and prediction sources. For new model generation, the optional dependency files are `requirements-gigachat.txt` and `requirements-qwen.txt`. Live inference uses GigaChat credentials and a CUDA-compatible GPU for the configured 4-bit Qwen backend. Authentication variables are documented in `.env.example`; credentials belong in the local environment.
 
-| Property | Value |
-|---|---:|
-| Test samples | 2,500 |
-| Fallback samples | 57 |
-| Fallback rate | 2.28% |
-| Binary response coverage | 98.72% |
-| Reference prediction agreement | 100% |
+Model IDs, revisions, generation parameters and quantization settings are recorded in [configs/inference.json](configs/inference.json). Saved-prediction evaluation and live generation are distinct reproducibility tasks.
 
-The archived execution mode does not require API credentials, GPU resources, or Test gold labels.
+## Research notebooks
 
-Predictions and reproducibility manifests are stored locally in `work/results/standalone_clpf/archive/`.
+The nine notebooks document the research in execution order. The inference notebooks follow the Kaggle research environment; the standalone scripts provide the local command-line workflow described above. Notebook dependencies can be installed with `python -m pip install -e '.[dev,notebooks]'`.
 
-### Live inference
+| Notebook | Research stage |
+|---|---|
+| [01 — Data Preparation](notebooks/01_data_preparation.ipynb) | Source validation, preprocessing, annotation checks and author baseline reconstruction |
+| [02 — Exploratory Data Analysis](notebooks/02_eda.ipynb) | Class distribution, linguistic mechanisms, headline features and context statistics |
+| [03 — Classical Baselines](notebooks/03_classical_baselines.ipynb) | Cross-validated classifiers and context comparison |
+| [04 — LLM Benchmark](notebooks/04_llm_benchmark.ipynb) | Model and prompt strategy comparison |
+| [05 — Proposed Method](notebooks/05_proposed_method.ipynb) | CLPF design, retrieval, structured responses and configuration selection |
+| [06 — Ablation Study](notebooks/06_ablation_study.ipynb) | Component contributions and normalization |
+| [07 — Final Evaluation](notebooks/07_final_evaluation.ipynb) | Test metrics and paired statistical comparisons |
+| [08 — Error Analysis](notebooks/08_error_analysis.ipynb) | Quantitative and qualitative analysis of predictions |
+| [09 — Report and Repository](notebooks/09_report_and_repository.ipynb) | Synthesis of experimental results and research conclusions |
 
-The pipeline also implements a live inference mode for classifying new headlines. It requires GigaChat API credentials and a CUDA-compatible environment for the original Qwen fallback configuration.
+## Repository structure
 
-The standalone live inference mode has not yet been validated through a new end-to-end generation run. Exact agreement with archived model responses is not guaranteed.
+```text
+kowit24-clpf/
+├── .github/workflows/   # Continuous integration
+├── configs/            # Data, inference and artifact specifications
+├── docs/               # CLPF architecture diagram
+├── figures/            # Experimental visualizations
+├── notebooks/          # Nine research notebooks
+├── prompts/            # Primary and fallback prompt templates
+├── results/            # Experimental tables and compact predictions
+├── scripts/            # Command-line workflows
+├── src/kowit_clpf/     # Reusable implementation
+├── tests/              # Automated tests
+└── pyproject.toml      # Package and dependency configuration
+```
 
-## Evaluation
-
-The evaluation module computes classification metrics and statistical comparisons for the frozen Test predictions.
-
-It reproduces the final evaluation for all 17 methods on 2,500 Test samples and verifies the results against the archived experimental artifacts.
-
-The evaluation includes classification metrics, confusion matrix counts, bootstrap confidence intervals, and McNemar tests.
-
-No new model generations are required.
-
-## Experimental artifacts
-
-The repository includes a curated subset of the original experimental outputs: 50 CSV files, 11 JSON files, one JSONL file, and 14 figures.
-
-### Results
+### Experimental artifacts
 
 | Directory | Contents |
 |---|---|
-| `results/author_baselines/` | Original-author baseline metrics |
-| `results/eda/` | Exploratory data analysis and wordplay statistics |
-| `results/classical_baselines/` | Development metrics, context comparisons, evaluation protocol, and cross-validation folds |
-| `results/llm/` | LLM benchmark results and prompt strategy comparisons |
-| `results/proposed_method/` | CLPF development experiments, method selection, and component comparisons |
-| `results/ablation/` | Ablation results and statistical comparisons |
-| `results/final_evaluation/` | Test metrics, confidence intervals, paired comparisons, and compact predictions |
-| `results/error_analysis/` | Quantitative error analysis, mechanism-level recall, and fallback analysis |
-| `results/report/` | Main comparison table and report manifest |
-| `figures/` | Figures generated during the original experiments |
+| [author_baselines](results/author_baselines/) | Reconstructed GPT-4o baseline metrics |
+| [eda](results/eda/) | Dataset and linguistic statistics |
+| [classical_baselines](results/classical_baselines/) | Classical metrics, context comparisons and fold assignments |
+| [llm](results/llm/) | LLM and prompt benchmark tables |
+| [proposed_method](results/proposed_method/) | CLPF development and configuration selection |
+| [ablation](results/ablation/) | Component and normalization comparisons |
+| [final_evaluation](results/final_evaluation/) | Test metrics, statistical analysis and compact predictions |
+| [error_analysis](results/error_analysis/) | Error transitions, linguistic recall and routing analysis |
+| [report](results/report/) | Main comparison and report manifest |
 
-The aggregate tables and figures are taken from the original experimental archives. Redundant copies of tables have been omitted, and selected files have been reorganized for easier navigation.
+The compact prediction file [`own_test_predictions.jsonl`](results/final_evaluation/own_test_predictions.jsonl) contains task identifiers and binary predictions for 15 configurations implemented in the study. Gold labels and the two author prediction sets are obtained from the pinned upstream sources during data preparation. The repository-wide integrity manifest [`configs/artifacts.json`](configs/artifacts.json) records file paths, sizes and SHA-256 checksums for the curated results and figures. Original experiment manifests document the corresponding source archives.
 
-### Development folds
+## References and data access
 
-The file `results/classical_baselines/development_folds.csv` contains the original five-fold cross-validation assignment for all 199 modeling Development records.
+Baranov, A., Palatkina, A., Makovka, Y., & Braslavski, P. (2025). [KoWit-24: A Richly Annotated Dataset of Wordplay in News Headlines](https://aclanthology.org/2025.ranlp-1.15/). In *Proceedings of the 15th International Conference on Recent Advances in Natural Language Processing*, pp. 125–132.
 
-The assignments are identical in the classical baseline and LLM benchmark archives. The file's SHA-256 checksum matches the value recorded in `results/classical_baselines/environment.json`.
+Upstream resources: [Hugging Face dataset](https://huggingface.co/datasets/Humor-Research/KoWit-24) · [dataset repository](https://github.com/Humor-Research/KoWit-24).
 
-### Compact Test predictions
-
-The file `results/final_evaluation/own_test_predictions.jsonl` contains frozen binary predictions for 2,500 Test records and 15 methods evaluated in this study:
-
-- Seven headline-based classical baselines.
-- Four context-enhanced classical baselines.
-- GigaChat-3-Ultra Extended.
-- GigaChat-3-Ultra Extended with fallback.
-- Direct Contrastive.
-- CLPF.
-
-Each record contains a task identifier and the corresponding binary predictions. Original news texts, gold labels, author-provided GPT-4o predictions, prompts, and raw model responses are excluded.
-
-The compact predictions preserve the values from the original aligned Test predictions. Full evaluation of all 17 methods additionally requires the original gold labels and author-provided predictions. The compact file is not a direct replacement for the original aligned prediction artifact.
-
-### Protocols and manifests
-
-Selected experimental protocols, environment descriptions, and manifests are included alongside the result tables.
-
-The original manifests have been preserved without modification. Their paths and SHA-256 checksums refer to the original experimental archives rather than the reorganized repository layout. Some referenced files are intentionally not distributed.
-
-The method selection manifest describes the Development stage, whereas the final prediction manifest describes the frozen Test predictions.
-
-The error analysis includes quantitative comparisons and 12 illustrative cases. A comprehensive manual review of all errors was not performed.
-
-### Reproducibility and private archives
-
-The original experiment archives remain private because they contain prepared corpus records, detailed model responses, retrieved demonstrations, and inference caches.
-
-The standalone reproducibility commands documented above use these archives as reference artifacts. The published result tables and compact predictions do not replace the complete archives.
-
-Archived response verification, pipeline reproduction, and statistical evaluation do not require new model generations. Live inference remains subject to the model access and environment requirements described above.
-
-## Repository layout
-
-- `src/kowit_clpf/data.py`: reusable data preparation and original-author baseline reconstruction.
-- `scripts/prepare_data.py`: command-line entry point.
-- `configs/data.json`: source revisions, expected hashes, and frozen notebook 01 protocol.
-- `tests/`: unit tests.
-- `notebooks/`: public research notebooks (outputs cleared); their archived original outputs remain private. The notebooks retain their original environment assumptions and are not yet adapted to a unified local run.
-- `src/kowit_clpf/baselines.py`: classical machine learning baselines.
-- `scripts/run_baselines.py`: standalone Development evaluation and Test inference.
-- `src/kowit_clpf/retrieval.py`: contrastive demonstration retrieval.
-- `scripts/run_retrieval.py`: standalone retrieval and reproducibility checks.
-- `src/kowit_clpf/prompting.py`: construction of primary and fallback model prompts.
-- `scripts/run_prompting.py`: prompt construction and reproducibility checks.
-- `prompts/`: original prompt templates used by the selected method.
-- `src/kowit_clpf/parsing.py`: response parsing, validation, and fallback routing.
-- `scripts/run_parsing.py`: parser verification using archived model responses.
-- `src/kowit_clpf/inference.py`: archived and live model inference backends.
-- `scripts/run_inference.py`: archived inference verification.
-- `configs/inference.json`: frozen model and generation settings.
-- `requirements-gigachat.txt`: optional GigaChat dependencies.
-- `requirements-qwen.txt`: optional Qwen dependencies.
-- `.env.example`: environment variable template without credentials.
-- `src/kowit_clpf/clpf.py`: end-to-end implementation of the proposed CLPF method.
-- `scripts/run_clpf.py`: standalone CLPF execution and archived prediction verification.
-- `src/kowit_clpf/evaluation.py`: classification metrics and statistical analysis.
-- `scripts/evaluate.py`: standalone evaluation and archived result verification.
-- `tests/test_evaluation.py`: evaluation module tests.
-- `results/`: selected experimental results, protocols, manifests, and compact Test predictions.
-- `figures/`: figures from the original experiments.
-
-## Data and licensing
-
-Original sources: [KoWit-24 on Hugging Face](https://huggingface.co/datasets/Humor-Research/KoWit-24) and [KoWit-24 on GitHub](https://github.com/Humor-Research/KoWit-24). This repository does not distribute corpus files, gold labels, author-provided predictions, or raw API responses. The included experimental artifacts are limited to aggregate results, figures, selected protocols and manifests, fold assignments, and compact predictions generated in this study. Check upstream dataset and model terms before redistributing data or predictions. The code license is not yet selected.
+Corpus files, full inference caches and raw API responses are maintained separately from the curated repository artifacts. Use the dataset and model resources in accordance with their respective terms.
