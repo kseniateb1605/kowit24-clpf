@@ -1,0 +1,31 @@
+{
+  "predictions_frozen": true,
+  "protocol_hash": "7f1e2c69aa259ce937c59990cbdfe63b1ae884e77ca60a6a5ab7f73b89476fff",
+  "files": [
+    {
+      "Method": "CLPF",
+      "Path": "results/final_evaluation/test_clpf_predictions.jsonl",
+      "SHA-256": "f5c8eaaad665e18c258323bbaa662ea52be90d68c245cdfcdf8a45c70929e875"
+    },
+    {
+      "Method": "Direct Contrastive",
+      "Path": "results/final_evaluation/test_primary_predictions.jsonl",
+      "SHA-256": "d62023ee8a94fbeff08fe990acdda2d50800098379f19fba8b643af1c11fb09c"
+    },
+    {
+      "Method": "Ultra Extended",
+      "Path": "results/final_evaluation/ultra_extended_baseline/predictions.jsonl",
+      "SHA-256": "19bd847b04539c78575f9cf101440754f2d76bf05219d353bb5e98f1460b6b1a"
+    },
+    {
+      "Method": "Ultra Extended + Fallback",
+      "Path": "results/final_evaluation/ultra_extended_baseline/final_predictions.jsonl",
+      "SHA-256": "ba731d8812565ec5e7f868a5cc0687badc82493c88398e695d159b07a8480fd6"
+    },
+    {
+      "Method": "Classical Baselines",
+      "Path": "results/final_evaluation/classical_baselines/predictions.jsonl",
+      "SHA-256": "3a2e4fa31399578a0786b3f7ac87fdea61a53fc289b754b3d5ee402cd25c319c"
+    }
+  ]
+}

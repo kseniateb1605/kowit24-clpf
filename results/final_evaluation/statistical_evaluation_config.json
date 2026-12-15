@@ -1,0 +1,13 @@
+{
+  "iterations": 10000,
+  "seed": 42,
+  "chunk_size": 250,
+  "stratified": true,
+  "paired": true,
+  "confidence_level": 0.95,
+  "interval_method": "percentile",
+  "resampling_unit": "test record",
+  "mcnemar_test": "exact binomial",
+  "multiple_comparison_adjustment": false,
+  "primary_comparison": "CLPF vs GPT-4o Extended"
+}

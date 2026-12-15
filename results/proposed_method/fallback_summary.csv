@@ -1,0 +1,3 @@
+Fallback,N,Recovered TP,Added FP,Remaining FN,Correct TN,Accuracy
+qwen_simple,9,5,2,0,2,0.7777777777777778
+qwen_extended,9,3,0,2,4,0.7777777777777778

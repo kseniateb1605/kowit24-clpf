@@ -1,0 +1,12 @@
+ID,Method,Input,N,Positive,Negative,Positive share,Execution seconds
+B0,Always Negative,constant,2500,0,2500,0.0,0.0
+B1,Always Positive,constant,2500,2500,0,1.0,0.0
+B2,LR + Stats,headline,2500,1441,1059,0.5764,0.011464109999963057
+B3,LR + Word TF-IDF,headline,2500,1653,847,0.6612,0.027465487999961624
+B4,LR + Char TF-IDF,headline,2500,1080,1420,0.432,0.11025500400000965
+B5,LR + Word + Char,headline,2500,1127,1373,0.4508,0.13932298599996784
+B6,LR + Word + Char + Stats,headline,2500,1428,1072,0.5712,0.14239455099999532
+B3_context,LR + Word TF-IDF,headline + lead,2500,1036,1464,0.4144,0.05856211200000416
+B4_context,LR + Char TF-IDF,headline + lead,2500,1171,1329,0.4684,0.37873682800000097
+B5_context,LR + Word + Char,headline + lead,2500,1112,1388,0.4448,0.43986381399997754
+B6_context,LR + Word + Char + Stats,headline + lead,2500,1449,1051,0.5796,0.4769754390000003

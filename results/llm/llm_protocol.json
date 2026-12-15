@@ -1,0 +1,35 @@
+{
+  "development_samples": 199,
+  "test_samples": 2500,
+  "input_fields": [
+    "headline",
+    "lead"
+  ],
+  "primary_metric": "binary_f1",
+  "secondary_metrics": [
+    "precision",
+    "recall",
+    "macro_f1",
+    "accuracy",
+    "coverage"
+  ],
+  "invalid_prediction_fallback": 0,
+  "unknown_prediction_fallback": 0,
+  "random_seed": 42,
+  "n_folds": 5,
+  "model_selection_split": "development_model",
+  "batch_inference": {
+    "batch_size": 4,
+    "padding_side": "left",
+    "sort_by": "task_id",
+    "fixed_batch_composition": true,
+    "cache_level": "batch",
+    "reuse_smoke_predictions": false
+  },
+  "baseline_generation": {
+    "do_sample": false,
+    "max_new_tokens": 128,
+    "enable_thinking": false,
+    "temperature": 1.0
+  }
+}

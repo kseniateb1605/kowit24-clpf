@@ -1,0 +1,9 @@
+,Polysemy,Homonymy,Phonetic similarity,Collocation,Idiom,Reference,Nonce word,Oxymoron
+Polysemy,13,0,0,0,0,0,0,0
+Homonymy,0,2,0,0,0,0,0,0
+Phonetic similarity,0,0,8,3,1,0,1,0
+Collocation,0,0,3,31,0,0,4,0
+Idiom,0,0,1,0,13,0,0,0
+Reference,0,0,0,0,0,26,1,0
+Nonce word,0,0,1,4,0,1,14,0
+Oxymoron,0,0,0,0,0,0,0,2

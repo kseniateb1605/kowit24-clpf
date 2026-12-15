@@ -1,0 +1,41 @@
+Mechanism,ID,Support,TP,FN,Recall
+Polysemy,GPT4O_extended,171,148,23,0.8654970760233918
+Polysemy,Ultra_extended,171,151,20,0.8830409356725146
+Polysemy,Ultra_extended_fallback,171,154,17,0.9005847953216374
+Polysemy,Direct_contrastive,171,132,39,0.7719298245614035
+Polysemy,CLPF,171,134,37,0.783625730994152
+Homonymy,GPT4O_extended,24,20,4,0.8333333333333334
+Homonymy,Ultra_extended,24,20,4,0.8333333333333334
+Homonymy,Ultra_extended_fallback,24,20,4,0.8333333333333334
+Homonymy,Direct_contrastive,24,19,5,0.7916666666666666
+Homonymy,CLPF,24,19,5,0.7916666666666666
+Phonetic similarity,GPT4O_extended,88,79,9,0.8977272727272727
+Phonetic similarity,Ultra_extended,88,78,10,0.8863636363636364
+Phonetic similarity,Ultra_extended_fallback,88,81,7,0.9204545454545454
+Phonetic similarity,Direct_contrastive,88,78,10,0.8863636363636364
+Phonetic similarity,CLPF,88,79,9,0.8977272727272727
+Collocation,GPT4O_extended,392,342,50,0.8724489795918368
+Collocation,Ultra_extended,392,342,50,0.8724489795918368
+Collocation,Ultra_extended_fallback,392,355,37,0.9056122448979592
+Collocation,Direct_contrastive,392,324,68,0.826530612244898
+Collocation,CLPF,392,331,61,0.8443877551020408
+Idiom,GPT4O_extended,164,157,7,0.9573170731707317
+Idiom,Ultra_extended,164,156,8,0.9512195121951219
+Idiom,Ultra_extended_fallback,164,163,1,0.9939024390243902
+Idiom,Direct_contrastive,164,155,9,0.9451219512195121
+Idiom,CLPF,164,158,6,0.9634146341463414
+Reference,GPT4O_extended,327,277,50,0.8470948012232415
+Reference,Ultra_extended,327,280,47,0.8562691131498471
+Reference,Ultra_extended_fallback,327,296,31,0.9051987767584098
+Reference,Direct_contrastive,327,279,48,0.8532110091743119
+Reference,CLPF,327,287,40,0.8776758409785933
+Nonce word,GPT4O_extended,166,160,6,0.963855421686747
+Nonce word,Ultra_extended,166,156,10,0.9397590361445783
+Nonce word,Ultra_extended_fallback,166,161,5,0.9698795180722891
+Nonce word,Direct_contrastive,166,151,15,0.9096385542168675
+Nonce word,CLPF,166,156,10,0.9397590361445783
+Oxymoron,GPT4O_extended,35,28,7,0.8
+Oxymoron,Ultra_extended,35,32,3,0.9142857142857143
+Oxymoron,Ultra_extended_fallback,35,32,3,0.9142857142857143
+Oxymoron,Direct_contrastive,35,27,8,0.7714285714285715
+Oxymoron,CLPF,35,27,8,0.7714285714285715

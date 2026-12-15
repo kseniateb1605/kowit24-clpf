@@ -1,0 +1,5 @@
+Before,After,Corrected,Introduced,Removed FP,Recovered FN,Added FP,Lost TP
+GPT4O_extended,CLPF,272,251,189,83,150,101
+Ultra_extended,CLPF,249,179,173,76,81,98
+Ultra_extended_fallback,CLPF,217,157,181,36,56,101
+Direct_contrastive,CLPF,23,19,0,23,19,0

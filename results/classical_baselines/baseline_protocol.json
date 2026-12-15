@@ -1,0 +1,56 @@
+{
+    "split": "development_model",
+    "samples": 199,
+    "n_splits": 5,
+    "random_seed": 42,
+    "input": "headline",
+    "evaluation": "out_of_fold",
+    "primary_metric": "binary_f1",
+    "classifier": {
+        "name": "LogisticRegression",
+        "C": 1.0,
+        "penalty": "l2",
+        "solver": "liblinear",
+        "class_weight": null,
+        "max_iter": 2000
+    },
+    "features": {
+        "word_ngram_range": [
+            1,
+            2
+        ],
+        "char_ngram_range": [
+            3,
+            5
+        ],
+        "min_df": 1,
+        "statistical_features": [
+            "headline_n_chars",
+            "headline_n_words",
+            "headline_mean_word_length",
+            "headline_n_punctuation",
+            "headline_n_digits",
+            "headline_has_digits"
+        ]
+    },
+    "configurations": {
+        "B2: LR + Stats": {
+            "use_stats": true
+        },
+        "B3: LR + Word TF-IDF": {
+            "use_word": true
+        },
+        "B4: LR + Char TF-IDF": {
+            "use_char": true
+        },
+        "B5: LR + Word + Char": {
+            "use_word": true,
+            "use_char": true
+        },
+        "B6: LR + Word + Char + Stats": {
+            "use_word": true,
+            "use_char": true,
+            "use_stats": true
+        }
+    }
+}

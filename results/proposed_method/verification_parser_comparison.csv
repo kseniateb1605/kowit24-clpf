@@ -1,0 +1,3 @@
+Parser,N,Valid,Invalid,Coverage,Yes,No,Uncertain,Blocked
+Strict parser,199,182,17,0.914572864321608,120,62,0,6
+Normalized parser,199,192,7,0.964824120603015,130,62,0,6

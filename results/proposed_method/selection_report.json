@@ -1,0 +1,10 @@
+{
+  "original_method": "M8_fallback",
+  "original_development_f1": 0.7685589519650655,
+  "repeat_development_f1": 0.7565217391304347,
+  "best_repeat_f1": 0.7565217391304347,
+  "best_repeat_methods": [
+    "M8_fallback"
+  ],
+  "selection_confirmed": true
+}

@@ -1,0 +1,28 @@
+{
+  "source_files_sha256": {
+    "results/proposed_method/contrastive_method_predictions.jsonl": "bca39504a98b0a50f87093481606ae49b2ad9497845e8db58a2ef024829c18e3",
+    "results/proposed_method/linguistic_method_predictions.jsonl": "559b9cad5d13d43e5ca4fb50ee34b20b83e3959384947199e32e5cca37c1609a",
+    "results/proposed_method/all_method_summary.csv": "d6790cf2cf988fb3c94b4f39953a3f8500973eddffb885c885da8c29f879a2e3",
+    "results/proposed_method/selected_method.json": "7bc0b6b9e60a18d66712e5b54b404f2f4e47d5d8f5915433ab511c1f4444d0fb",
+    "results/proposed_method/selection_report.json": "bd09062f11ee6366cbd672e897ea5ba8e85aa4b79488531239107036e51dceec",
+    "results/proposed_method/experiments/gigachat_3_ultra/contrastive_linguistic_v1/b71127c971ddd97b15cb161660ab96bdf0d5fe67b05cbb6a13f5dd52b95f6d4c/predictions.jsonl": "92b48d6b67c752c7fba2848da8653cc30f52e0e9df774503e658d5b8867877f9"
+  },
+  "split": "dev",
+  "development_samples": 199,
+  "selected_method": "M8_fallback",
+  "development_f1": 0.7565217391304347,
+  "ablation_configurations": 7,
+  "component_comparisons": 10,
+  "normalization_comparisons": 8,
+  "bootstrap_iterations": 10000,
+  "bootstrap_seed": 42,
+  "bootstrap_type": "paired_stratified_percentile",
+  "confidence_level": 0.95,
+  "files": {
+    "results/ablation/ablation_summary.csv": "36c8ee3ad60a4bc92177e644aa272bba19adb28c03e325ce990e0295af9071b3",
+    "results/ablation/component_impact.csv": "32006c9878ee95a9ba923da4d4e364c4dc844578ca03f7502fd7d64bb70dd51b",
+    "results/ablation/normalization_impact.csv": "c4f07422fd64b39a2d4c070ef94dfa4e6d80f5a5e0518426926ac41325461397",
+    "figures/ablation_f1.png": "c0e45706645115c7b3e39e39cd0b91c61cc9bf4026dd6f2cffe2e4d66a1400fb",
+    "figures/ablation_component_impact.png": "bd9743c2b9da3742b322aab32669888d8001df7e7e4015709d8b3143a1a6693a"
+  }
+}

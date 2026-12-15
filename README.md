@@ -243,6 +243,66 @@ The evaluation includes classification metrics, confusion matrix counts, bootstr
 
 No new model generations are required.
 
+## Experimental artifacts
+
+The repository includes a curated subset of the original experimental outputs: 50 CSV files, 11 JSON files, one JSONL file, and 14 figures.
+
+### Results
+
+| Directory | Contents |
+|---|---|
+| `results/author_baselines/` | Original-author baseline metrics |
+| `results/eda/` | Exploratory data analysis and wordplay statistics |
+| `results/classical_baselines/` | Development metrics, context comparisons, evaluation protocol, and cross-validation folds |
+| `results/llm/` | LLM benchmark results and prompt strategy comparisons |
+| `results/proposed_method/` | CLPF development experiments, method selection, and component comparisons |
+| `results/ablation/` | Ablation results and statistical comparisons |
+| `results/final_evaluation/` | Test metrics, confidence intervals, paired comparisons, and compact predictions |
+| `results/error_analysis/` | Quantitative error analysis, mechanism-level recall, and fallback analysis |
+| `results/report/` | Main comparison table and report manifest |
+| `figures/` | Figures generated during the original experiments |
+
+The aggregate tables and figures are taken from the original experimental archives. Redundant copies of tables have been omitted, and selected files have been reorganized for easier navigation.
+
+### Development folds
+
+The file `results/classical_baselines/development_folds.csv` contains the original five-fold cross-validation assignment for all 199 modeling Development records.
+
+The assignments are identical in the classical baseline and LLM benchmark archives. The file's SHA-256 checksum matches the value recorded in `results/classical_baselines/environment.json`.
+
+### Compact Test predictions
+
+The file `results/final_evaluation/own_test_predictions.jsonl` contains frozen binary predictions for 2,500 Test records and 15 methods evaluated in this study:
+
+- Seven headline-based classical baselines.
+- Four context-enhanced classical baselines.
+- GigaChat-3-Ultra Extended.
+- GigaChat-3-Ultra Extended with fallback.
+- Direct Contrastive.
+- CLPF.
+
+Each record contains a task identifier and the corresponding binary predictions. Original news texts, gold labels, author-provided GPT-4o predictions, prompts, and raw model responses are excluded.
+
+The compact predictions preserve the values from the original aligned Test predictions. Full evaluation of all 17 methods additionally requires the original gold labels and author-provided predictions. The compact file is not a direct replacement for the original aligned prediction artifact.
+
+### Protocols and manifests
+
+Selected experimental protocols, environment descriptions, and manifests are included alongside the result tables.
+
+The original manifests have been preserved without modification. Their paths and SHA-256 checksums refer to the original experimental archives rather than the reorganized repository layout. Some referenced files are intentionally not distributed.
+
+The method selection manifest describes the Development stage, whereas the final prediction manifest describes the frozen Test predictions.
+
+The error analysis includes quantitative comparisons and 12 illustrative cases. A comprehensive manual review of all errors was not performed.
+
+### Reproducibility and private archives
+
+The original experiment archives remain private because they contain prepared corpus records, detailed model responses, retrieved demonstrations, and inference caches.
+
+The standalone reproducibility commands documented above use these archives as reference artifacts. The published result tables and compact predictions do not replace the complete archives.
+
+Archived response verification, pipeline reproduction, and statistical evaluation do not require new model generations. Live inference remains subject to the model access and environment requirements described above.
+
 ## Repository layout
 
 - `src/kowit_clpf/data.py`: reusable data preparation and original-author baseline reconstruction.
@@ -270,7 +330,9 @@ No new model generations are required.
 - `src/kowit_clpf/evaluation.py`: classification metrics and statistical analysis.
 - `scripts/evaluate.py`: standalone evaluation and archived result verification.
 - `tests/test_evaluation.py`: evaluation module tests.
+- `results/`: selected experimental results, protocols, manifests, and compact Test predictions.
+- `figures/`: figures from the original experiments.
 
 ## Data and licensing
 
-Original sources: [KoWit-24 on Hugging Face](https://huggingface.co/datasets/Humor-Research/KoWit-24) and [KoWit-24 on GitHub](https://github.com/Humor-Research/KoWit-24). This repository does not distribute corpus files or raw API responses. Check upstream terms before redistributing data or predictions. The code license is not yet selected.
+Original sources: [KoWit-24 on Hugging Face](https://huggingface.co/datasets/Humor-Research/KoWit-24) and [KoWit-24 on GitHub](https://github.com/Humor-Research/KoWit-24). This repository does not distribute corpus files, gold labels, author-provided predictions, or raw API responses. The included experimental artifacts are limited to aggregate results, figures, selected protocols and manifests, fold assignments, and compact predictions generated in this study. Check upstream dataset and model terms before redistributing data or predictions. The code license is not yet selected.

@@ -1,0 +1,7 @@
+Field,Class,Samples,Mean characters,Median characters,Mean words,Median words,Max words
+headline,Without wordplay,100,34.23,30.0,4.65,4.0,13
+headline,With wordplay,99,23.838383838383837,23.0,3.5454545454545454,3.0,7
+lead,Without wordplay,100,56.27,54.5,7.68,8.0,15
+lead,With wordplay,99,59.06060606060606,60.0,7.717171717171717,8.0,13
+summary,Without wordplay,100,462.35,475.5,61.89,61.5,141
+summary,With wordplay,99,490.1010101010101,479.0,65.31313131313131,65.0,117

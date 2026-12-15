@@ -1,0 +1,52 @@
+{
+  "protocol_hash": "7f1e2c69aa259ce937c59990cbdfe63b1ae884e77ca60a6a5ab7f73b89476fff",
+  "training_split": "dev",
+  "training_samples": 199,
+  "evaluation_split": "test",
+  "test_samples": 2500,
+  "baseline_configs": {
+    "B2": {
+      "use_stats": true
+    },
+    "B3": {
+      "use_word": true
+    },
+    "B4": {
+      "use_char": true
+    },
+    "B5": {
+      "use_word": true,
+      "use_char": true
+    },
+    "B6": {
+      "use_word": true,
+      "use_char": true,
+      "use_stats": true
+    }
+  },
+  "statistical_features": [
+    "headline_n_chars",
+    "headline_n_words",
+    "headline_mean_word_length",
+    "headline_n_punctuation",
+    "headline_n_digits",
+    "headline_has_digits"
+  ],
+  "word_ngram_range": [
+    1,
+    2
+  ],
+  "char_ngram_range": [
+    3,
+    5
+  ],
+  "classifier": "LogisticRegression",
+  "classifier_config": {
+    "C": 1.0,
+    "penalty": "l2",
+    "solver": "liblinear",
+    "class_weight": null,
+    "max_iter": 2000,
+    "random_state": 42
+  }
+}

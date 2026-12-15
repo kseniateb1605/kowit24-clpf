@@ -1,0 +1,7 @@
+Feature,Negative mean,Positive mean,Negative median,Positive median,Mean difference
+headline_n_chars,34.23,23.838383838383837,30.0,23.0,-10.39161616161616
+headline_n_words,4.65,3.5454545454545454,4.0,3.0,-1.104545454545455
+headline_mean_word_length,6.680757936507936,6.3089947089947085,6.6,6.0,-0.37176322751322743
+headline_n_punctuation,0.47,0.3838383838383838,0.0,0.0,-0.08616161616161616
+headline_n_digits,0.07,0.0,0.0,0.0,-0.07
+headline_has_digits,0.03,0.0,0.0,0.0,-0.03

@@ -1,0 +1,39 @@
+{
+  "protocol_hash": "7f1e2c69aa259ce937c59990cbdfe63b1ae884e77ca60a6a5ab7f73b89476fff",
+  "predictions_hash": "5cbc5a31ab0d6d1604331020b5f02096ad6c4fa126f9dfd153a6e782a6593f1c",
+  "test_samples": 2500,
+  "development_f1": 0.7565217391304347,
+  "test_f1": 0.7533286615276804,
+  "source_files_sha256": {
+    "results/final_evaluation/final_protocol.json": "bddb9269bff191ced2616e85d53fce78ca09691d7632bfa271dc8ca633b2c127",
+    "results/final_evaluation/final_predictions_manifest.json": "85ded1e0379238dc479cc4cd3862fb722083afd3617dec19dfcc3d1ee94b8436",
+    "data/experimental_protocol.json": "bf80ad37399e6c64455988c5791cdbe83ce86e372884a766b61947b0b4e9c4ab",
+    "data/prepared/dev_model.jsonl": "de58c0f5447c4e958886a8180747be84b61827af848bedba74e463a85db8edb5",
+    "data/prepared/test_inputs.jsonl": "e004474f7d1d959dbc4789bc345c0aaa7b7bf068e0af6e0118810c0ba6e4e710",
+    "data/prepared/test_gold.jsonl": "b3bc6fe1aff92b577cf1dec963c10b07ea504aa15769f8846c87408a8a4d2c76",
+    "results/final_evaluation/classical_baselines/predictions.jsonl": "3a2e4fa31399578a0786b3f7ac87fdea61a53fc289b754b3d5ee402cd25c319c",
+    "results/author_baselines/gpt_4o_simple.csv": "e3b6caae065e4eb0f2dbe420fef1e9d5318e9527ebe4838b561c12e308b5696e",
+    "results/author_baselines/gpt_4o_extended.csv": "c482b048ccf2fa80d05f5a690c5b4352bc07d3c6fc49838622e2435a0809d991",
+    "results/final_evaluation/test_primary_predictions.jsonl": "d62023ee8a94fbeff08fe990acdda2d50800098379f19fba8b643af1c11fb09c",
+    "results/final_evaluation/test_clpf_predictions.jsonl": "f5c8eaaad665e18c258323bbaa662ea52be90d68c245cdfcdf8a45c70929e875",
+    "results/final_evaluation/ultra_extended_baseline/predictions.jsonl": "19bd847b04539c78575f9cf101440754f2d76bf05219d353bb5e98f1460b6b1a",
+    "results/final_evaluation/ultra_extended_baseline/final_predictions.jsonl": "ba731d8812565ec5e7f868a5cc0687badc82493c88398e695d159b07a8480fd6",
+    "results/author_baseline_metrics.csv": "f2278c9b301467e97c6396386a63b17b1e70f38706a200c0259a11bf563f9fb2",
+    "results/final_evaluation/test_contrastive_retrieval.csv": "c066230b59b2c16fe5b7ccc448433acd1252d3728cc3c0ef2cea0812dcfe7bb3"
+  },
+  "manual_review_completed": false,
+  "illustrative_cases_reviewed": 12,
+  "predictions_modified_in_error_analysis": false,
+  "files": {
+    "results/error_analysis/error_counts.png": "dd3d43b1c94bf4d26bd7e80985140b9d5a8f25ae29a6141a5d1d8ce286487ffc",
+    "results/error_analysis/error_records.jsonl": "d56301cb8579311077fb8d0d81d781a8ff57ed8d05320f190b1ffad8b006c404",
+    "results/error_analysis/fallback_analysis.csv": "efb6c5841f71634e2acb2e01a990bdf4efc760a77d2b87f04fa32b3210f4d0e8",
+    "results/error_analysis/mechanism_recall.csv": "658429c5b4c3bb730867e817a5d86a5f77d344e7eaff973e3a90fb11c5cfb53e",
+    "results/error_analysis/mechanism_recall.png": "036861cea9aaa5158f6e8bb1a7be26777bf85bda1b5acea4e746da742300603f",
+    "results/error_analysis/paired_error_changes.csv": "98b9ee230268d7b48e9130b1f85bd648dade91caad65039a01c0ff797b2ca827",
+    "results/error_analysis/qualitative_review.csv": "4f2973af1f9d058fee504f7d5688bc3a34a2de4e89bb74131ab7962a6ec7aaa9",
+    "results/error_analysis/retrieval_analysis.csv": "1bb429708e5a8da42c0482b5cd7c04aa5e5d044970413f22553a90b3b226a176",
+    "results/error_analysis/technical_errors.csv": "89e773840a61fbf07a57d2ce11087f1da0067eea52c0bb3f092da745875b9dc6",
+    "results/error_analysis/test_metrics.csv": "a6f7e5a530d7c1947c5c4dd08f5dafe2b93f15ff9c810538f571079f7fb94bc8"
+  }
+}

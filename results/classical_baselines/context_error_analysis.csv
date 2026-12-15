@@ -1,0 +1,5 @@
+Model,Fixed errors,New errors,Unchanged correct,Unchanged incorrect,Net improvement,McNemar p-value
+B3: LR + Word TF-IDF,48,49,53,49,-1,1.0
+B4: LR + Char TF-IDF,40,40,59,60,0,1.0
+B5: LR + Word + Char,46,46,52,55,0,1.0
+B6: LR + Word + Char + Stats,12,16,106,65,-4,0.5715881884098053

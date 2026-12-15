@@ -1,0 +1,9 @@
+Characteristic,Value
+Positive headlines,99.0
+Total annotations,112.0
+Headlines with one annotation,86.0
+Headlines with multiple annotations,13.0
+Headlines with one unique type,89.0
+Headlines with multiple types,10.0
+Mean annotations per headline,1.1313131313131313
+Mean unique types per headline,1.101010101010101
