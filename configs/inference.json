@@ -1,0 +1,71 @@
+{
+  "primary_model": {
+    "model_key": "gigachat_3_ultra",
+    "model_id": "GigaChat-3-Ultra",
+    "backend": "gigachat_api",
+    "provider": "Sber",
+    "api_version": "v1",
+    "sdk_version": "0.2.4",
+    "scope": "GIGACHAT_API_PERS",
+    "base_url": "https://api.giga.chat/v1",
+    "generation_config": {
+      "temperature": 0.0001,
+      "max_tokens": 512,
+      "stream": false
+    },
+    "expected_model_version": "GigaChat-3-Ultra:32.9.16.9"
+  },
+  "ultra_baseline": {
+    "model_key": "gigachat_3_ultra",
+    "model_id": "GigaChat-3-Ultra",
+    "backend": "gigachat_api",
+    "provider": "Sber",
+    "api_version": "v1",
+    "sdk_version": "0.2.4",
+    "scope": "GIGACHAT_API_PERS",
+    "base_url": "https://api.giga.chat/v1",
+    "generation_config": {
+      "temperature": 0.0001,
+      "max_tokens": 128,
+      "stream": false
+    },
+    "expected_model_version": "GigaChat-3-Ultra:32.9.16.9"
+  },
+  "fallback_model": {
+    "cache_version": "local_batch_v1",
+    "model_key": "qwen35_9b",
+    "model_id": "Qwen/Qwen3.5-9B",
+    "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "quantization": "4bit-nf4",
+    "double_quantization": true,
+    "compute_dtype": "torch.float16",
+    "generation_config": {
+      "do_sample": false,
+      "max_new_tokens": 128,
+      "enable_thinking": false
+    },
+    "base_generation_config": {
+      "_from_model_config": true,
+      "eos_token_id": 248044,
+      "transformers_version": "5.20.2",
+      "use_cache": true
+    },
+    "chat_template_hash": "12de9034d5269e8b1fe6012b3538374fcb3941bf93c95fc81b0cf5acf3f08ce4",
+    "pad_token_id": 248044,
+    "padding_side": "left",
+    "batch_size": 4,
+    "random_seed": 42,
+    "environment": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "cuda": "13.0",
+      "gpu_count": 2
+    },
+    "gpu": "Tesla T4"
+  },
+  "max_gigachat_attempts": 4,
+  "timeout_seconds": 120
+}

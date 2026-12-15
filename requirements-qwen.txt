@@ -1,0 +1,5 @@
+# CUDA backend only. Install matching torch==2.11.0+cu130 separately
+# from the appropriate PyTorch CUDA index, in the original GPU environment.
+transformers==5.20.2
+accelerate==1.15.0
+bitsandbytes==0.50.2

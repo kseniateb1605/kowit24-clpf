@@ -1,0 +1,2 @@
+# Optional live GigaChat backend; install in a separate environment if needed.
+gigachat==0.2.4

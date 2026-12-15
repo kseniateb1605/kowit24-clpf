@@ -157,6 +157,43 @@ The standalone implementation reproduces the parsing and validation results for 
 
 Parser summaries are stored locally in `work/results/standalone_parsing/`. The verification procedure uses previously generated responses and does not require API access or GPU resources.
 
+## Model inference
+
+The inference module separates archived response verification from live model generation.
+
+The selected CLPF configuration uses:
+
+- GigaChat-3-Ultra as the primary language model.
+- Qwen3.5-9B as the local fallback model.
+- Blacklist-based fallback routing.
+
+Model identifiers, revisions, decoding parameters, and quantization settings are stored in `configs/inference.json`.
+
+### Archived inference verification
+
+```bash
+python scripts/run_inference.py --reference-archive /path/to/07_final_evaluation_outputs.zip
+```
+
+The verification procedure checks 2,500 primary responses, 2,500 Extended baseline responses, 97 fallback responses, and the integrity of 5,025 archived cache files.
+
+No API credentials, GPU resources, or new model generations are required.
+
+Verification results are stored locally in `work/results/standalone_inference/`.
+
+### Live inference requirements
+
+Optional dependencies for live inference are provided separately:
+
+- `requirements-gigachat.txt`: GigaChat API dependencies.
+- `requirements-qwen.txt`: local Qwen inference dependencies.
+
+The original Qwen configuration requires a CUDA-compatible GPU and 4-bit quantization.
+
+The `.env.example` file documents the environment variables required for GigaChat authentication. Actual credentials must never be committed to the repository.
+
+Archived inference verification has been completed. The standalone live inference backend has not yet been validated through a new end-to-end generation run.
+
 ## Repository layout
 
 - `src/kowit_clpf/data.py`: reusable data preparation and original-author baseline reconstruction.
@@ -173,6 +210,12 @@ Parser summaries are stored locally in `work/results/standalone_parsing/`. The v
 - `prompts/`: original prompt templates used by the selected method.
 - `src/kowit_clpf/parsing.py`: response parsing, validation, and fallback routing.
 - `scripts/run_parsing.py`: parser verification using archived model responses.
+- `src/kowit_clpf/inference.py`: archived and live model inference backends.
+- `scripts/run_inference.py`: archived inference verification.
+- `configs/inference.json`: frozen model and generation settings.
+- `requirements-gigachat.txt`: optional GigaChat dependencies.
+- `requirements-qwen.txt`: optional Qwen dependencies.
+- `.env.example`: environment variable template without credentials.
 
 ## Data and licensing
 
