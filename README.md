@@ -98,6 +98,40 @@ The standalone implementation reproduces all 796 Development demonstrations and 
 
 Retrieval results are stored locally in `work/results/standalone_retrieval/`.
 
+## Prompt construction
+
+The proposed CLPF method combines linguistic instructions with four contrastively retrieved demonstrations.
+
+Prompt templates are stored separately from the implementation in the `prompts/` directory:
+
+- `contrastive_linguistic_v1.json`: the selected linguistic contrastive prompt.
+- `original_simple.json`: the binary classification prompt used by the local fallback model.
+
+The prompt construction module preserves the original message structure, demonstration order, linguistic instructions, and response format.
+
+### Development prompt construction
+
+```bash
+python scripts/run_prompting.py --split development
+```
+
+### Test prompt construction
+
+```bash
+python scripts/run_prompting.py --split test
+```
+
+### Reproducibility checks
+
+```bash
+python scripts/run_prompting.py --split development --reference-archive /path/to/05_proposed_method_outputs.zip
+python scripts/run_prompting.py --split test --reference-archive /path/to/07_final_evaluation_outputs.zip
+```
+
+The standalone implementation reproduces all 199 Development prompts, 2,500 Test prompts, and 97 fallback prompts from the original experiments.
+
+Prompt manifests are stored locally in `work/results/standalone_prompting/`. The verification procedure does not require API access or GPU resources.
+
 ## Repository layout
 
 - `src/kowit_clpf/data.py`: reusable data preparation and original-author baseline reconstruction.
@@ -109,6 +143,9 @@ Retrieval results are stored locally in `work/results/standalone_retrieval/`.
 - `scripts/run_baselines.py`: standalone Development evaluation and Test inference.
 - `src/kowit_clpf/retrieval.py`: contrastive demonstration retrieval.
 - `scripts/run_retrieval.py`: standalone retrieval and reproducibility checks.
+- `src/kowit_clpf/prompting.py`: construction of primary and fallback model prompts.
+- `scripts/run_prompting.py`: prompt construction and reproducibility checks.
+- `prompts/`: original prompt templates used by the selected method.
 
 ## Data and licensing
 
