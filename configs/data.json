@@ -1,0 +1,143 @@
+{
+  "dataset_manifest": {
+    "dataset_id": "Humor-Research/KoWit-24",
+    "revision": "8c7f8c60518caa70f70019b1c6e3f0195986a16d",
+    "files": {
+      "dev": {
+        "filename": "dev_dataset.csv",
+        "sha256": "977ff546a6f973c0842354a37311fcac3568bc043c90cf1412ccb7dcb354cebe",
+        "size_bytes": 253738
+      },
+      "test": {
+        "filename": "dataset.csv",
+        "sha256": "6407dee72a2d76df6a84f7ae938623cc568f38892fc6bddd84a00ecd8b80f873",
+        "size_bytes": 3262080
+      }
+    }
+  },
+  "experimental_protocol": {
+    "dataset": {
+      "name": "KoWit-24",
+      "huggingface_id": "Humor-Research/KoWit-24",
+      "huggingface_revision": "8c7f8c60518caa70f70019b1c6e3f0195986a16d",
+      "github_repository": "Humor-Research/KoWit-24",
+      "github_revision": "09277e0cdf6fbe2403a36542d9619fafb38b6e0d"
+    },
+    "preprocessing": {
+      "remove_exact_test_duplicates": true,
+      "removed_test_rows": 2,
+      "removed_development_task_ids": [
+        170
+      ],
+      "preserve_original_text": true,
+      "preserve_test_order": true,
+      "class_balancing": false
+    },
+    "splits": {
+      "development_full": {
+        "samples": 200,
+        "negative": 101,
+        "positive": 99
+      },
+      "development_model": {
+        "samples": 199,
+        "negative": 100,
+        "positive": 99
+      },
+      "test": {
+        "samples": 2500,
+        "negative": 1259,
+        "positive": 1241
+      }
+    },
+    "evaluation": {
+      "primary_metric": "binary_f1",
+      "positive_label": 1,
+      "secondary_metrics": [
+        "precision",
+        "recall",
+        "macro_f1",
+        "accuracy",
+        "coverage"
+      ],
+      "invalid_prediction_fallback": 0,
+      "evaluate_all_samples": true,
+      "model_selection_split": "development_model",
+      "final_evaluation_split": "test",
+      "test_used_for_model_selection": false,
+      "random_seed": 42
+    },
+    "author_baselines": [
+      {
+        "Model": "GPT-4o Simple",
+        "N": 2500,
+        "Unknown": 43,
+        "Accuracy": 0.6572,
+        "Precision": 0.6177914110429448,
+        "Recall": 0.8114423851732474,
+        "F1": 0.7014977359804946,
+        "Macro F1": 0.6494806669568983,
+        "TN": 636,
+        "FP": 623,
+        "FN": 234,
+        "TP": 1007
+      },
+      {
+        "Model": "GPT-4o Extended",
+        "N": 2500,
+        "Unknown": 13,
+        "Accuracy": 0.71,
+        "Precision": 0.6544910179640718,
+        "Recall": 0.8807413376309428,
+        "F1": 0.750944692545517,
+        "Macro F1": 0.7019443424431749,
+        "TN": 682,
+        "FP": 577,
+        "FN": 148,
+        "TP": 1093
+      }
+    ],
+    "annotation_validation": {
+      "total_annotations": 112,
+      "parsing_errors": 0,
+      "exact_span_matches": 108,
+      "normalized_span_matches": 112,
+      "offset_checks": [
+        {
+          "Convention": "Exclusive end: [start, end)",
+          "Matches": 112,
+          "Total": 112,
+          "Match rate": 1.0
+        },
+        {
+          "Convention": "Inclusive end: [start, end]",
+          "Matches": 18,
+          "Total": 112,
+          "Match rate": 0.16071428571428573
+        }
+      ]
+    },
+    "prepared_files": {
+      "dev_full": {
+        "filename": "dev_full.jsonl",
+        "samples": 200,
+        "sha256": "b093c612c22dd2d90531af8f542f7b48a1ac4f15654ecfef4e9b3bf8694ff321"
+      },
+      "dev_model": {
+        "filename": "dev_model.jsonl",
+        "samples": 199,
+        "sha256": "de58c0f5447c4e958886a8180747be84b61827af848bedba74e463a85db8edb5"
+      },
+      "test_inputs": {
+        "filename": "test_inputs.jsonl",
+        "samples": 2500,
+        "sha256": "e004474f7d1d959dbc4789bc345c0aaa7b7bf068e0af6e0118810c0ba6e4e710"
+      },
+      "test_gold": {
+        "filename": "test_gold.jsonl",
+        "samples": 2500,
+        "sha256": "b3bc6fe1aff92b577cf1dec963c10b07ea504aa15769f8846c87408a8a4d2c76"
+      }
+    }
+  }
+}
