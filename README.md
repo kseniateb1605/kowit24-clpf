@@ -67,6 +67,37 @@ python scripts/run_baselines.py --split test --reference-archive /path/to/07_fin
 
 The standalone implementation reproduces all 2,189 Development predictions and 27,500 Test predictions from the original experimental artifacts. Results are saved to `work/results/standalone_baselines/`.
 
+## Contrastive demonstration retrieval
+
+CLPF retrieves four labeled demonstrations for each input headline using character-level TF-IDF with `char_wb` n-grams of length 3–5 and cosine similarity.
+
+The retrieval procedure selects two positive and two negative examples, alternating between classes. Duplicate headlines and matching article URLs are excluded.
+
+During Development evaluation, demonstrations are retrieved exclusively from the corresponding training folds. For Test inference, the complete modeling Development set is used as the retrieval pool.
+
+### Development retrieval
+
+```bash
+python scripts/run_retrieval.py --split development
+```
+
+### Test retrieval
+
+```bash
+python scripts/run_retrieval.py --split test
+```
+
+### Reproducibility checks
+
+```bash
+python scripts/run_retrieval.py --split development --reference-archive /path/to/05_proposed_method_outputs.zip
+python scripts/run_retrieval.py --split test --reference-archive /path/to/07_final_evaluation_outputs.zip
+```
+
+The standalone implementation reproduces all 796 Development demonstrations and 10,000 Test demonstrations from the original experiments.
+
+Retrieval results are stored locally in `work/results/standalone_retrieval/`.
+
 ## Repository layout
 
 - `src/kowit_clpf/data.py`: reusable data preparation and original-author baseline reconstruction.
@@ -76,6 +107,8 @@ The standalone implementation reproduces all 2,189 Development predictions and 2
 - `notebooks/`: public research notebooks (outputs cleared); their archived original outputs remain private. The notebooks retain their original environment assumptions and are not yet adapted to a unified local run.
 - `src/kowit_clpf/baselines.py`: classical machine learning baselines.
 - `scripts/run_baselines.py`: standalone Development evaluation and Test inference.
+- `src/kowit_clpf/retrieval.py`: contrastive demonstration retrieval.
+- `scripts/run_retrieval.py`: standalone retrieval and reproducibility checks.
 
 ## Data and licensing
 
