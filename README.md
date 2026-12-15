@@ -233,6 +233,16 @@ The pipeline also implements a live inference mode for classifying new headlines
 
 The standalone live inference mode has not yet been validated through a new end-to-end generation run. Exact agreement with archived model responses is not guaranteed.
 
+## Evaluation
+
+The evaluation module computes classification metrics and statistical comparisons for the frozen Test predictions.
+
+It reproduces the final evaluation for all 17 methods on 2,500 Test samples and verifies the results against the archived experimental artifacts.
+
+The evaluation includes classification metrics, confusion matrix counts, bootstrap confidence intervals, and McNemar tests.
+
+No new model generations are required.
+
 ## Repository layout
 
 - `src/kowit_clpf/data.py`: reusable data preparation and original-author baseline reconstruction.
@@ -257,6 +267,9 @@ The standalone live inference mode has not yet been validated through a new end-
 - `.env.example`: environment variable template without credentials.
 - `src/kowit_clpf/clpf.py`: end-to-end implementation of the proposed CLPF method.
 - `scripts/run_clpf.py`: standalone CLPF execution and archived prediction verification.
+- `src/kowit_clpf/evaluation.py`: classification metrics and statistical analysis.
+- `scripts/evaluate.py`: standalone evaluation and archived result verification.
+- `tests/test_evaluation.py`: evaluation module tests.
 
 ## Data and licensing
 
