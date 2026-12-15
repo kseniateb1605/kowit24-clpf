@@ -132,6 +132,31 @@ The standalone implementation reproduces all 199 Development prompts, 2,500 Test
 
 Prompt manifests are stored locally in `work/results/standalone_prompting/`. The verification procedure does not require API access or GPU resources.
 
+## Response parsing and validation
+
+The response parsing module converts language model outputs into binary predictions while preserving the original experimental decision rules.
+
+The implementation includes:
+
+- JSON parsing and schema validation.
+- Verdict and wordplay mechanism validation.
+- Anchor normalization and verification against the input headline.
+- Binary response parsing for the baseline and fallback models.
+- Blacklist-based fallback routing.
+
+In the selected CLPF configuration, the local fallback model is invoked only when the primary model returns `finish_reason == "blacklist"`.
+
+### Reproducibility checks
+
+```bash
+python scripts/run_parsing.py --split development --reference-archive /path/to/05_proposed_method_outputs.zip
+python scripts/run_parsing.py --split test --reference-archive /path/to/07_final_evaluation_outputs.zip
+```
+
+The standalone implementation reproduces the parsing and validation results for all 5,296 archived model responses.
+
+Parser summaries are stored locally in `work/results/standalone_parsing/`. The verification procedure uses previously generated responses and does not require API access or GPU resources.
+
 ## Repository layout
 
 - `src/kowit_clpf/data.py`: reusable data preparation and original-author baseline reconstruction.
@@ -146,6 +171,8 @@ Prompt manifests are stored locally in `work/results/standalone_prompting/`. The
 - `src/kowit_clpf/prompting.py`: construction of primary and fallback model prompts.
 - `scripts/run_prompting.py`: prompt construction and reproducibility checks.
 - `prompts/`: original prompt templates used by the selected method.
+- `src/kowit_clpf/parsing.py`: response parsing, validation, and fallback routing.
+- `scripts/run_parsing.py`: parser verification using archived model responses.
 
 ## Data and licensing
 
