@@ -194,6 +194,45 @@ The `.env.example` file documents the environment variables required for GigaCha
 
 Archived inference verification has been completed. The standalone live inference backend has not yet been validated through a new end-to-end generation run.
 
+## CLPF pipeline
+
+The standalone CLPF implementation integrates all components of the proposed method into a unified classification pipeline:
+
+1. Character-level TF-IDF representation and contrastive demonstration retrieval.
+2. Construction of the linguistic few-shot prompt.
+3. Primary inference using GigaChat-3-Ultra.
+4. Structured response parsing and validation.
+5. Blacklist-based fallback using Qwen3.5-9B.
+6. Final binary wordplay prediction.
+
+The fallback model is invoked only when the primary response has `finish_reason == "blacklist"`.
+
+### Archived experiment reproduction
+
+```bash
+python scripts/run_clpf.py --reference-archive /path/to/07_final_evaluation_outputs.zip
+```
+
+The standalone pipeline reproduces all 2,500 final CLPF predictions from notebook 07, including fallback routing and prediction sources.
+
+| Property | Value |
+|---|---:|
+| Test samples | 2,500 |
+| Fallback samples | 57 |
+| Fallback rate | 2.28% |
+| Binary response coverage | 98.72% |
+| Reference prediction agreement | 100% |
+
+The archived execution mode does not require API credentials, GPU resources, or Test gold labels.
+
+Predictions and reproducibility manifests are stored locally in `work/results/standalone_clpf/archive/`.
+
+### Live inference
+
+The pipeline also implements a live inference mode for classifying new headlines. It requires GigaChat API credentials and a CUDA-compatible environment for the original Qwen fallback configuration.
+
+The standalone live inference mode has not yet been validated through a new end-to-end generation run. Exact agreement with archived model responses is not guaranteed.
+
 ## Repository layout
 
 - `src/kowit_clpf/data.py`: reusable data preparation and original-author baseline reconstruction.
@@ -216,6 +255,8 @@ Archived inference verification has been completed. The standalone live inferenc
 - `requirements-gigachat.txt`: optional GigaChat dependencies.
 - `requirements-qwen.txt`: optional Qwen dependencies.
 - `.env.example`: environment variable template without credentials.
+- `src/kowit_clpf/clpf.py`: end-to-end implementation of the proposed CLPF method.
+- `scripts/run_clpf.py`: standalone CLPF execution and archived prediction verification.
 
 ## Data and licensing
 
