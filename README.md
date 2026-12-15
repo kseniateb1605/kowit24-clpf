@@ -1,6 +1,8 @@
 # KoWit-24 — CLPF
 
-Research implementation of wordplay detection in Russian news headlines using the KoWit-24 dataset. This is the first repository development stage: the data preparation module is implemented; standalone model inference and evaluation will be added next.
+Research implementation of wordplay detection in Russian news headlines using the KoWit-24 dataset.
+
+The repository includes reproducible data preparation, classical machine learning baselines, and research notebooks covering the experimental development and evaluation of the proposed CLPF method.
 
 ## Dataset and preparation
 
@@ -34,13 +36,46 @@ Both modes target `work/` by default. Use `--output-dir` to choose another local
 python -m pytest
 ```
 
-## Repository layout (stage 1)
+## Classical baselines
+
+The standalone implementation follows the experimental protocols of notebooks 03 and 07. It includes seven headline-based baselines and four context-enhanced variants using headline and lead.
+
+The models use constant predictions, linguistic statistics, word-level TF-IDF, character-level TF-IDF, and logistic regression.
+
+### Development evaluation
+
+```bash
+python scripts/run_baselines.py --split development
+```
+
+Development evaluation uses five-fold stratified cross-validation with seed 42. Feature extraction and model fitting are performed independently within each fold.
+
+### Test inference
+
+```bash
+python scripts/run_baselines.py --split test
+```
+
+The models are trained on the complete modeling Development set. Test predictions are generated without loading gold labels.
+
+### Reproducibility checks
+
+```bash
+python scripts/run_baselines.py --split development --reference-archive /path/to/03_classical_baselines_outputs.zip
+python scripts/run_baselines.py --split test --reference-archive /path/to/07_final_evaluation_outputs.zip
+```
+
+The standalone implementation reproduces all 2,189 Development predictions and 27,500 Test predictions from the original experimental artifacts. Results are saved to `work/results/standalone_baselines/`.
+
+## Repository layout
 
 - `src/kowit_clpf/data.py`: reusable data preparation and original-author baseline reconstruction.
 - `scripts/prepare_data.py`: command-line entry point.
 - `configs/data.json`: source revisions, expected hashes, and frozen notebook 01 protocol.
 - `tests/`: unit tests.
 - `notebooks/`: public research notebooks (outputs cleared); their archived original outputs remain private. The notebooks retain their original environment assumptions and are not yet adapted to a unified local run.
+- `src/kowit_clpf/baselines.py`: classical machine learning baselines.
+- `scripts/run_baselines.py`: standalone Development evaluation and Test inference.
 
 ## Data and licensing
 
